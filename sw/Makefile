@@ -6,7 +6,7 @@ SRC      = src/gf2m_sw.c src/ecc_ladder.c test/ecc_selftest.c test/ecc_bench.c t
 
 all: ecc_host
 ecc_host: $(SRC) include/*.h test/*.h
-	$(CC) $(CFLAGS) -D_POSIX_C_SOURCE=199309L $(INC) $(SRC) -o $@
+	$(CC) $(CFLAGS) -D_POSIX_C_SOURCE=200112L $(INC) $(SRC) -o $@
 test: ecc_host
 	./ecc_host
 clean:
