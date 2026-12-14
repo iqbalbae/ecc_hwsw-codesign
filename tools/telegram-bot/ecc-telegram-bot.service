@@ -1,0 +1,20 @@
+# systemd *user* unit. Install:
+#   mkdir -p ~/.config/systemd/user
+#   cp ecc-telegram-bot.service ~/.config/systemd/user/
+#   (edit WorkingDirectory/ExecStart if the repo is not at ~/ecc_hwsw-codesign)
+#   systemctl --user daemon-reload && systemctl --user enable --now ecc-telegram-bot
+#   sudo loginctl enable-linger $USER     # keep it running when you are logged out
+[Unit]
+Description=ECC co-design Telegram bot
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+WorkingDirectory=%h/ecc_hwsw-codesign
+ExecStart=/usr/bin/python3 %h/ecc_hwsw-codesign/tools/telegram-bot/bot.py
+Restart=always
+RestartSec=10
+NoNewPrivileges=true
+
+[Install]
+WantedBy=default.target

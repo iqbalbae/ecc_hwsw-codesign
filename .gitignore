@@ -45,3 +45,6 @@ RemoteSystemsTempFiles/
 .DS_Store
 .vscode/
 *.swp
+
+# --- Telegram bot secrets
+tools/telegram-bot/bot.env

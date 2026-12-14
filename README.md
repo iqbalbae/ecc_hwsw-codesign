@@ -9,6 +9,7 @@ hardware (A4), with every architecture measured the same way.
 | `golden/` | Python golden model, OpenSSL cross-check, test-vector generator and vectors |
 | `sw/` | C stack shared by all architectures; A0 = full software. Host tests + Zynq bench app |
 | `hw/` | RTL / HLS for A1..A4 (to come) |
+| `tools/telegram-bot/` | Telegram bot to watch progress and start tests or builds from your phone |
 
 Quick start on Linux:
 ```

@@ -1,0 +1,39 @@
+{
+  "_comment": "Only these tasks can be started from Telegram. argv runs WITHOUT a shell, cwd is relative to the repo root. 'args' is a regex every extra user argument must fully match; leave it out to forbid arguments. Changing this file needs a bot restart.",
+  "tasks": {
+    "test": {
+      "desc": "golden selftest + C known-answer tests (make test)",
+      "steps": [
+        {"cwd": "golden", "argv": ["python3", "selftest.py"]},
+        {"cwd": "sw", "argv": ["make", "test"]}
+      ],
+      "timeout": 900
+    },
+    "golden": {
+      "desc": "Python golden-model selftest (~2 min)",
+      "cwd": "golden", "argv": ["python3", "selftest.py"], "timeout": 900
+    },
+    "crosscheck": {
+      "desc": "golden model vs OpenSSL, N random keys (default 10)",
+      "cwd": "golden", "argv": ["python3", "crosscheck_openssl.py"],
+      "args": "[0-9]{1,3}", "timeout": 900
+    },
+    "bench": {
+      "desc": "host build of the C stack: selftest + timing table (sanity only)",
+      "steps": [
+        {"cwd": "sw", "argv": ["make", "clean"]},
+        {"cwd": "sw", "argv": ["make", "test"]}
+      ],
+      "timeout": 600
+    },
+    "pull": {
+      "desc": "git pull --ff-only (never merges or overwrites local work)",
+      "argv": ["git", "pull", "--ff-only"], "timeout": 120
+    },
+    "uart": {
+      "desc": "capture the Zybo UART for N seconds (default 30)",
+      "argv": ["python3", "tools/telegram-bot/uart_capture.py"],
+      "args": "[0-9]{1,3}", "timeout": 1200
+    }
+  }
+}
